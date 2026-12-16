@@ -11,4 +11,5 @@ SELECT
     'Number' || n,
     TRUE,
     TRUE
-FROM generate_series(1, 10) AS n;
+FROM generate_series(1, 10) AS n
+ON CONFLICT (email) DO NOTHING;

@@ -2,7 +2,7 @@
 -- Creates a least-privilege app role and enforces vendor data isolation via RLS
 
 -- This role is what NestJS will actually connect as — never the superuser.
-CREATE ROLE nexamart_app LOGIN PASSWORD 'nexamart_app_secret_change_in_production';
+CREATE ROLE nexamart_app NOLOGIN;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO nexamart_app;
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO nexamart_app;

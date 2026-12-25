@@ -1,5 +1,5 @@
 -- Vendor revenue report — total sales, commission owed, and payout per vendor.
--- Excludes cancelled/refunded orders since that money was never actually collected.
+-- Match dashboard and payout eligibility. Report only delivered orders.
 SELECT
     v.store_name,
     COUNT(DISTINCT oi.order_id) AS total_orders,
@@ -10,6 +10,6 @@ SELECT
 FROM order_items oi
 JOIN vendors v ON v.id = oi.vendor_id
 JOIN orders o ON o.id = oi.order_id
-WHERE o.status NOT IN ('cancelled', 'refunded')
+WHERE o.status = 'delivered'
 GROUP BY v.id, v.store_name, v.commission_rate
 ORDER BY gross_revenue DESC;

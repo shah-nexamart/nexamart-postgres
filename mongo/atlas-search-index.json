@@ -1,0 +1,32 @@
+{
+  "name": "catalog_search",
+  "type": "search",
+  "definition": {
+    "mappings": {
+      "dynamic": false,
+      "fields": {
+        "name": {
+          "type": "string",
+          "analyzer": "lucene.standard"
+        },
+        "description": {
+          "type": "string",
+          "analyzer": "lucene.standard"
+        },
+        "category": {
+          "type": "string",
+          "analyzer": "lucene.standard"
+        },
+        "product_type": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "vendor_id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
